@@ -59,9 +59,26 @@ class GeminiService:
             raise HTTPException(status_code=502, detail="Não foi possível acessar o serviço de IA.") from exc
 
         if response.status_code == 429:
-            raise HTTPException(status_code=503, detail="A IA está sem cota ou ocupada. Tente mais tarde.")
+            raise HTTPException(status_code=503, detail="Limite de uso do Gemini atingido (HTTP 429). Verifique a cota no Google AI Studio.")
         if response.status_code >= 400:
-            raise HTTPException(status_code=502, detail="O serviço de IA recusou a solicitação.")
+            # Respostas do provedor podem conter dados sensíveis; exibimos só a categoria.
+            try:
+                provider_message = str(response.json().get("error", {}).get("message", "")).lower()
+            except (ValueError, AttributeError, TypeError):
+                provider_message = ""
+            if "api key not valid" in provider_message or "api_key_invalid" in provider_message:
+                detail = "A chave do Gemini é inválida (HTTP 400). Confira GEMINI_API_KEY no Render."
+            elif response.status_code in (401, 403):
+                detail = f"A chave do Gemini não tem acesso a esta solicitação (HTTP {response.status_code})."
+            elif response.status_code == 404:
+                detail = f"O modelo {self.settings.gemini_model} não está disponível para esta chave (HTTP 404)."
+            elif response.status_code == 400:
+                detail = "O Gemini rejeitou os parâmetros da solicitação (HTTP 400)."
+            elif response.status_code >= 500:
+                detail = f"O Gemini está temporariamente indisponível (HTTP {response.status_code}). Tente novamente."
+            else:
+                detail = f"O Gemini recusou a solicitação (HTTP {response.status_code})."
+            raise HTTPException(status_code=502, detail=detail)
 
         try:
             body = response.json()
