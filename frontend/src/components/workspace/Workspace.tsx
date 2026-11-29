@@ -8,6 +8,7 @@ import { PlanWizard } from "./PlanWizard";
 import { PlanEditor } from "./PlanEditor";
 import { History } from "./History";
 import { Login } from "./Login";
+import { Guide } from "./Guide";
 import { apiRequest } from "@/services/api";
 
 export function Workspace() {
@@ -111,6 +112,7 @@ export function Workspace() {
                   turmas: "Minhas Turmas",
                   novo: "Novo Planejamento",
                   historico: "Histórico",
+                  guia: "Guia de uso",
                 }[tela]}
           </span>
           <button className="link-action" onClick={() => { window.localStorage.removeItem("entrelinha_token"); setToken(null); setTurmas([]); setPlanos([]); }}>Sair</button>
@@ -139,6 +141,7 @@ export function Workspace() {
               {tela === "historico" && (
                 <History planos={planos} turmas={turmas} onOpen={open} onDuplicate={duplicate} />
               )}
+              {tela === "guia" && <Guide onNavigate={navigate} />}
               {tela === "editor" && selected && (
                 <PlanEditor
                   key={selected.id}

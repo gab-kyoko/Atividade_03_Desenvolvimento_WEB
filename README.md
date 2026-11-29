@@ -6,6 +6,8 @@ Projeto de Ana Luiza e Gabrielle Kyoko.
 
 **Documentação da API:** [Abrir o FastAPI /docs](https://entrelinhas-api-sic8.onrender.com/docs)
 
+**Documentos da entrega:** [Documentação do sistema](docs/Entrelinha_Documentacao_do_Sistema.pdf) e [Manual do professor](docs/Entrelinha_Manual_do_Professor.pdf).
+
 O uso obrigatório do RCO e de materiais padronizados pode deixar pouco espaço para adequar aulas às necessidades de cada turma. O Entrelinha oferece a docentes da educação básica um espaço para registrar perfis de turmas e adaptar o conteúdo-base ao contexto de seus estudantes. O fluxo de criação tem três passos curtos e termina em um editor no qual a decisão permanece com o professor. Na Sprint 2, a IA propõe abertura, desenvolvimento e fechamento a partir do conteúdo, do objetivo e do perfil da turma, sempre sujeitos à revisão docente.
 
 ## Executar
@@ -49,6 +51,6 @@ O banco local usa SQLite (`backend/entrelinha.db`).
 
 O frontend usa cadastro e login, envia JWT às rotas protegidas e carrega turmas e planos da API. Não há dados mockados na interface publicada. A sugestão com IA retorna abertura, desenvolvimento e fechamento para revisão docente. Na revisão do plano, a opção **Gerar material de apoio** cria um `.docx` editável com texto explicativo e questões para a turma.
 
-Publicação: [frontend](https://entrelinhas-at3-zmth.onrender.com) e [API](https://entrelinhas-api-sic8.onrender.com/health). No Render, configure `NEXT_PUBLIC_API_URL` no frontend e `CORS_ORIGINS`, `JWT_SECRET`, `DATABASE_URL` e `GEMINI_API_KEY` na API. `CORS_ORIGINS` recebe as origens completas, separadas por vírgula.o SQLite local não preserva dados após reinícios do serviço gratuito. O login e a geração por IA precisam das duas aplicações publicadas.
+Publicação: [frontend](https://entrelinhas-at3-zmth.onrender.com) e [API](https://entrelinhas-api-sic8.onrender.com/health). No Render, configure `NEXT_PUBLIC_API_URL` no frontend e `CORS_ORIGINS`, `JWT_SECRET`, `DATABASE_URL` e `GEMINI_API_KEY` na API. `CORS_ORIGINS` recebe as origens completas, separadas por vírgula. O SQLite local não preserva dados após reinícios do serviço gratuito. O login e a geração por IA precisam das duas aplicações publicadas.
 
 Para a review, crie uma conta, cadastre uma turma, gere um plano com IA, revise e salve. Saia e entre novamente para conferir a leitura dos dados persistidos. Os comandos de teste são `python -m pytest` em `backend/` e `npm run build` em `frontend/`.

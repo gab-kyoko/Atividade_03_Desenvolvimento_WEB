@@ -26,4 +26,4 @@ export type Plano = {
   observacao?: string;
 };
 // telas do sistema (troca por estado, sem rotas)
-export type Tela = "inicio" | "turmas" | "novo" | "historico" | "editor";
+export type Tela = "inicio" | "turmas" | "novo" | "historico" | "editor" | "guia";

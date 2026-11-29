@@ -339,6 +339,70 @@ h2 {
   line-height: 1.6;
 }
 
+.guide > section > h2 {
+  margin: 0 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.guide-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-step {
+  display: flex;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid #e4ded3;
+  border-radius: 16px;
+  background: white;
+}
+
+.guide-number {
+  display: grid;
+  flex: 0 0 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--almond);
+  font-weight: 700;
+}
+
+.guide-step h3,
+.guide-area h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.guide-step p,
+.guide-area p,
+.guide-note {
+  margin: 0 0 16px;
+  color: #827969;
+  line-height: 1.6;
+}
+
+.guide-areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.guide-area {
+  padding: 20px;
+  border: 1px solid #e4ded3;
+  border-radius: 16px;
+  background: white;
+}
+
+.guide-area p { margin-bottom: 0; }
+.guide-note { margin-top: 24px; }
+
 /* Linhas de planos (rascunhos e histórico) */
 .draft-list,
 .history-list {

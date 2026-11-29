@@ -6,6 +6,7 @@ const itens: { id: Tela; label: string; icon: string }[] = [
   { id: "turmas", label: "Minhas Turmas", icon: "▦" },
   { id: "novo", label: "Novo Planejamento", icon: "+" },
   { id: "historico", label: "Histórico", icon: "◷" },
+  { id: "guia", label: "Guia de uso", icon: "?" },
 ];
 
 export function Sidebar({
