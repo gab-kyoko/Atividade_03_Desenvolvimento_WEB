@@ -2,6 +2,9 @@
 
 Projeto de Ana Luiza e Gabrielle Kyoko.
 
+**Contato:** anat@alunos.utfpr.edu.br (Ana Luiza) e 
+gabriellekyoko@alunos.utfpr.edu.br (Gabrielle Kyoko).
+
 **Site publicado:** [Acessar o Entrelinha](https://entrelinhas-at3-zmth.onrender.com/)
 
 **Documentação da API:** [Abrir o FastAPI /docs](https://entrelinhas-api-sic8.onrender.com/docs)
