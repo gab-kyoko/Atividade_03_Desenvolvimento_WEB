@@ -1,4 +1,4 @@
-# Entrelinha — Sprints 1 a 3
+# Entrelinha — Sprints 1 a 4
 
 Projeto de Ana Luiza e Gabrielle Kyoko.
 
@@ -43,7 +43,7 @@ O banco local usa SQLite (`backend/entrelinha.db`).
 
 - `frontend/src/app`: página, layout e estilos.
 - `frontend/src/components/ui`: botão, campo e cartão reutilizáveis.
-- `frontend/src/components/workspace`: dashboard, turmas, fluxo guiado, editor e histórico.
+- `frontend/src/components/workspace`: dashboard, turmas, fluxo guiado, editor, histórico e guia de uso.
 - `frontend/src/types/workspace.ts`: formatos compartilhados pela interface.
 - `backend/`: API FastAPI e integração Gemini.
 
@@ -54,3 +54,9 @@ O frontend usa cadastro e login, envia JWT às rotas protegidas e carrega turmas
 Publicação: [frontend](https://entrelinhas-at3-zmth.onrender.com) e [API](https://entrelinhas-api-sic8.onrender.com/health). No Render, configure `NEXT_PUBLIC_API_URL` no frontend e `CORS_ORIGINS`, `JWT_SECRET`, `DATABASE_URL` e `GEMINI_API_KEY` na API. `CORS_ORIGINS` recebe as origens completas, separadas por vírgula. O SQLite local não preserva dados após reinícios do serviço gratuito. O login e a geração por IA precisam das duas aplicações publicadas.
 
 Para a review, crie uma conta, cadastre uma turma, gere um plano com IA, revise e salve. Saia e entre novamente para conferir a leitura dos dados persistidos. Os comandos de teste são `python -m pytest` em `backend/` e `npm run build` em `frontend/`.
+
+## Sprint 4
+
+O backend usa modelos SQLModel para usuários, turmas e planos. As turmas têm uma chave estrangeira para o usuário; os planos têm chaves estrangeiras para o usuário e para a turma. A API salva e consulta esses dados por conta. Em produção, `DATABASE_URL` deve apontar para um PostgreSQL hospedado e persistente; o SQLite local não garante dados após reinícios do serviço gratuito.
+
+Para conferir a persistência na review, entre no site, cadastre uma turma e gere um plano. Reinicie a API no Render, entre novamente e verifique se a turma e o plano continuam no Histórico. Essa verificação depende da configuração efetiva de `DATABASE_URL` no serviço. O [manual do professor](docs/Entrelinha_Manual_do_Professor.pdf) explica o fluxo principal com capturas do site.
