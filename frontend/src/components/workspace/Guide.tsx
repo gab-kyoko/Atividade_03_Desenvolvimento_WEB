@@ -41,6 +41,11 @@ const areas = [
   { name: "Histórico", purpose: "Consulta dos planos salvos e opção de duplicar para outra turma." },
 ];
 
+const contatos = [
+  { nome: "Ana Luiza", email: "anat@alunos.utfpr.edu.br" },
+  { nome: "Gabrielle Kyoko", email: "gabriellekyoko@alunos.utfpr.edu.br" },
+];
+
 export function Guide({ onNavigate }: { onNavigate: (screen: Tela) => void }) {
   return (
     <div className="guide">
@@ -77,6 +82,19 @@ export function Guide({ onNavigate }: { onNavigate: (screen: Tela) => void }) {
             <div className="guide-area" key={area.name}>
               <h3>{area.name}</h3>
               <p>{area.purpose}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="content-section" aria-labelledby="guide-contact-title">
+        <h2 id="guide-contact-title">Precisa de ajuda?</h2>
+        <p className="guide-note">Se algo não funcionar ou restar alguma dúvida, escreva para as responsáveis pelo projeto:</p>
+        <div className="guide-areas">
+          {contatos.map((contato) => (
+            <div className="guide-area" key={contato.email}>
+              <h3>{contato.nome}</h3>
+              <p><a href={`mailto:${contato.email}`}>{contato.email}</a></p>
             </div>
           ))}
         </div>
