@@ -401,6 +401,7 @@ h2 {
 }
 
 .guide-area p { margin-bottom: 0; }
+.guide-area a { color: #5b6b4a; word-break: break-all; }
 .guide-note { margin-top: 24px; }
 
 /* Linhas de planos (rascunhos e histórico) */
